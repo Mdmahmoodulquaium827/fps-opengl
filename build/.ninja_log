@@ -1,0 +1,8 @@
+# ninja log v7
+3	475	8124025786647130	CMakeFiles/fps-game-v2.dir/src/main.cpp.obj	f5222f914e3dd887
+5	509	8124019848673069	CMakeFiles/fps-game-v2.dir/external/glad/src/glad.c.obj	1b071b36a27e72f0
+444	527	8124025905631683	fps-game-v2.exe	5e77434776a56edf
+27	173	8124033767038196	build.ninja	5d42c50f59a6f189
+27	173	8124033767028205	E:/Code/fps-opengl/build/cmake_install.cmake	5d42c50f59a6f189
+9	25	8124026467834505	E:/Code/fps-opengl/build/CMakeFiles/cmake.verify_globs	679caadbbefc39df
+40	444	8124025901589225	CMakeFiles/fps-game-v2.dir/src/core/Shader.cpp.obj	43afb54ce20055c0

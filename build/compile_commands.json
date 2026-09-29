@@ -1,0 +1,20 @@
+[
+{
+  "directory": "E:/Code/fps-opengl/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -g -std=gnu++17 -o CMakeFiles\\fps-game-v2.dir\\src\\core\\Shader.cpp.obj -c E:\\Code\\fps-opengl\\src\\core\\Shader.cpp",
+  "file": "E:/Code/fps-opengl/src/core/Shader.cpp",
+  "output": "E:/Code/fps-opengl/build/CMakeFiles/fps-game-v2.dir/src/core/Shader.cpp.obj"
+},
+{
+  "directory": "E:/Code/fps-opengl/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -g -std=gnu++17 -o CMakeFiles\\fps-game-v2.dir\\src\\main.cpp.obj -c E:\\Code\\fps-opengl\\src\\main.cpp",
+  "file": "E:/Code/fps-opengl/src/main.cpp",
+  "output": "E:/Code/fps-opengl/build/CMakeFiles/fps-game-v2.dir/src/main.cpp.obj"
+},
+{
+  "directory": "E:/Code/fps-opengl/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe -DGLFW_DLL -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -g -std=gnu11 -o CMakeFiles\\fps-game-v2.dir\\external\\glad\\src\\glad.c.obj -c E:\\Code\\fps-opengl\\external\\glad\\src\\glad.c",
+  "file": "E:/Code/fps-opengl/external/glad/src/glad.c",
+  "output": "E:/Code/fps-opengl/build/CMakeFiles/fps-game-v2.dir/external/glad/src/glad.c.obj"
+}
+]
