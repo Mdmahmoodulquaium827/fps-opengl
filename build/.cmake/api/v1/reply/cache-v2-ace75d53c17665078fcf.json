@@ -939,7 +939,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "fps_game_v2"
+			"value" : "fps_shooting"
 		},
 		{
 			"name" : "CMAKE_PROJECT_SPDX_LICENSE",
@@ -1370,6 +1370,18 @@
 			"value" : "[TRUE][v()]"
 		},
 		{
+			"name" : "GLFW_LIB",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Path to a library."
+				}
+			],
+			"type" : "FILEPATH",
+			"value" : "C:/msys64/ucrt64/lib/libglfw3.a"
+		},
+		{
 			"name" : "fps_game_v2_BINARY_DIR",
 			"properties" : 
 			[
@@ -1395,6 +1407,42 @@
 		},
 		{
 			"name" : "fps_game_v2_SOURCE_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "E:/Code/fps-opengl"
+		},
+		{
+			"name" : "fps_shooting_BINARY_DIR",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "E:/Code/fps-opengl/build"
+		},
+		{
+			"name" : "fps_shooting_IS_TOP_LEVEL",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : "ON"
+		},
+		{
+			"name" : "fps_shooting_SOURCE_DIR",
 			"properties" : 
 			[
 				{

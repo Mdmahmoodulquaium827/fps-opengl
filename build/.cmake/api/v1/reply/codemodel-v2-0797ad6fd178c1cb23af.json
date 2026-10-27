@@ -6,29 +6,15 @@
 			[
 				{
 					"directoryIndex" : 0,
-					"id" : "Threads::Threads::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-Threads__Threads-Debug-67d584b462fa6a827185.json",
-					"name" : "Threads::Threads",
-					"projectIndex" : 0
-				},
-				{
-					"directoryIndex" : 0,
-					"id" : "glfw::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-glfw-Debug-4c3378d6e51406fa65e5.json",
-					"name" : "glfw",
-					"projectIndex" : 0
-				},
-				{
-					"directoryIndex" : 0,
 					"id" : "glm::glm::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-glm__glm-Debug-5dc9f17ba27356e01d51.json",
+					"jsonFile" : "target-glm__glm-Debug-3439f73b2d4d2cafdd2a.json",
 					"name" : "glm::glm",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "glm::glm-header-only::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-glm__glm-header-only-Debug-dc8f25a9cb46eac8b036.json",
+					"jsonFile" : "target-glm__glm-header-only-Debug-7aea392345fd29852f02.json",
 					"name" : "glm::glm-header-only",
 					"projectIndex" : 0
 				}
@@ -39,9 +25,7 @@
 					"abstractTargetIndexes" : 
 					[
 						0,
-						1,
-						2,
-						3
+						1
 					],
 					"build" : ".",
 					"jsonFile" : "directory-.-Debug-b5805d5c08fd3d92def4.json",
@@ -64,15 +48,13 @@
 					"abstractTargetIndexes" : 
 					[
 						0,
-						1,
-						2,
-						3
+						1
 					],
 					"directoryIndexes" : 
 					[
 						0
 					],
-					"name" : "fps_game_v2",
+					"name" : "fps_shooting",
 					"targetIndexes" : 
 					[
 						0
@@ -83,9 +65,9 @@
 			[
 				{
 					"directoryIndex" : 0,
-					"id" : "fps-game-v2::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-fps-game-v2-Debug-78c0b78775a7ee909735.json",
-					"name" : "fps-game-v2",
+					"id" : "fps_shooting::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-fps_shooting-Debug-b78bf0f519171e9223b4.json",
+					"name" : "fps_shooting",
 					"projectIndex" : 0
 				}
 			]
