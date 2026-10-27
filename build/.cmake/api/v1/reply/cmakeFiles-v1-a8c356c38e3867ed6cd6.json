@@ -5,8 +5,32 @@
 			"expression" : "E:/Code/fps-opengl/src/*.cpp",
 			"paths" : 
 			[
+				"E:/Code/fps-opengl/src/core/Camera.cpp",
+				"E:/Code/fps-opengl/src/core/Input.cpp",
+				"E:/Code/fps-opengl/src/core/Mesh.cpp",
 				"E:/Code/fps-opengl/src/core/Shader.cpp",
-				"E:/Code/fps-opengl/src/main.cpp"
+				"E:/Code/fps-opengl/src/core/Texture.cpp",
+				"E:/Code/fps-opengl/src/core/Time.cpp",
+				"E:/Code/fps-opengl/src/core/Window.cpp",
+				"E:/Code/fps-opengl/src/fx/DecalSystem.cpp",
+				"E:/Code/fps-opengl/src/fx/ParticleSystem.cpp",
+				"E:/Code/fps-opengl/src/fx/ScreenFX.cpp",
+				"E:/Code/fps-opengl/src/fx/TracerRenderer.cpp",
+				"E:/Code/fps-opengl/src/game/Enemy.cpp",
+				"E:/Code/fps-opengl/src/game/EnemyManager.cpp",
+				"E:/Code/fps-opengl/src/game/Game.cpp",
+				"E:/Code/fps-opengl/src/game/Pickup.cpp",
+				"E:/Code/fps-opengl/src/game/Player.cpp",
+				"E:/Code/fps-opengl/src/game/Weapon.cpp",
+				"E:/Code/fps-opengl/src/main.cpp",
+				"E:/Code/fps-opengl/src/ui/HUD.cpp",
+				"E:/Code/fps-opengl/src/ui/Menu.cpp",
+				"E:/Code/fps-opengl/src/ui/Renderer2D.cpp",
+				"E:/Code/fps-opengl/src/ui/Text.cpp",
+				"E:/Code/fps-opengl/src/world/Map.cpp",
+				"E:/Code/fps-opengl/src/world/MapGen.cpp",
+				"E:/Code/fps-opengl/src/world/MapRenderer.cpp",
+				"E:/Code/fps-opengl/src/world/TextureGen.cpp"
 			],
 			"recurse" : true
 		}
@@ -226,77 +250,6 @@
 			"isCMake" : true,
 			"isExternal" : true,
 			"path" : "C:/msys64/ucrt64/share/cmake/Modules/Platform/Linker/Windows-GNU.cmake"
-		},
-		{
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/lib/cmake/glfw3/glfw3ConfigVersion.cmake"
-		},
-		{
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/lib/cmake/glfw3/glfw3Config.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/CMakeFindDependencyMacro.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/FindThreads.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/CheckLibraryExists.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/Internal/CheckCommon.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/CheckIncludeFile.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/Internal/CheckCommon.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/CheckCSourceCompiles.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/Internal/CheckSourceCompiles.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/Internal/CheckCommon.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/FindPackageHandleStandardArgs.cmake"
-		},
-		{
-			"isCMake" : true,
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/share/cmake/Modules/FindPackageMessage.cmake"
-		},
-		{
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/lib/cmake/glfw3/glfw3Targets.cmake"
-		},
-		{
-			"isExternal" : true,
-			"path" : "C:/msys64/ucrt64/lib/cmake/glfw3/glfw3Targets-release.cmake"
 		},
 		{
 			"isExternal" : true,
