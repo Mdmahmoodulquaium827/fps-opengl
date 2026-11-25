@@ -1,11 +1,9 @@
 #pragma once
 
 #include <glad/glad.h>
-
 #include <glm/glm.hpp>
+#include <string>
 
-// Minimal GLSL shader program: compiles source with error logging and
-// exposes common uniform helpers. Grows more set* helpers as needed.
 class Shader
 {
 public:
@@ -15,14 +13,16 @@ public:
     Shader(const Shader&) = delete;
     Shader& operator=(const Shader&) = delete;
 
-    // Compiles + links; returns false (errors logged to stderr) on failure.
     bool loadFromSource(const char* vertexSrc, const char* fragmentSrc);
-
     void use() const;
 
     void setMat4(const char* name, const glm::mat4& value) const;
+    void setVec4(const char* name, const glm::vec4& value) const;
     void setVec3(const char* name, const glm::vec3& value) const;
+    void setVec2(const char* name, const glm::vec2& value) const;
     void setFloat(const char* name, float value) const;
+    void setInt(const char* name, int value) const;
+    void setBool(const char* name, bool value) const;
 
     GLuint id() const { return mProgram; }
 

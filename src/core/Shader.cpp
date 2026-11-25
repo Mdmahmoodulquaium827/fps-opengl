@@ -1,21 +1,29 @@
 #include "core/Shader.h"
-
 #include <iostream>
 
 Shader::~Shader()
 {
     if (mProgram != 0)
+    {
         glDeleteProgram(mProgram);
+        mProgram = 0;
+    }
 }
 
 bool Shader::loadFromSource(const char* vertexSrc, const char* fragmentSrc)
 {
+    if (mProgram != 0)
+    {
+        glDeleteProgram(mProgram);
+        mProgram = 0;
+    }
+
     GLuint vertex = compileStage(GL_VERTEX_SHADER, vertexSrc);
     GLuint fragment = compileStage(GL_FRAGMENT_SHADER, fragmentSrc);
     if (vertex == 0 || fragment == 0)
     {
-        glDeleteShader(vertex);
-        glDeleteShader(fragment);
+        if (vertex != 0) glDeleteShader(vertex);
+        if (fragment != 0) glDeleteShader(fragment);
         return false;
     }
 
@@ -24,7 +32,6 @@ bool Shader::loadFromSource(const char* vertexSrc, const char* fragmentSrc)
     glAttachShader(mProgram, fragment);
     glLinkProgram(mProgram);
 
-    // Stages can be detached/deleted immediately after linking.
     glDeleteShader(vertex);
     glDeleteShader(fragment);
 
@@ -45,7 +52,8 @@ bool Shader::loadFromSource(const char* vertexSrc, const char* fragmentSrc)
 
 void Shader::use() const
 {
-    glUseProgram(mProgram);
+    if (mProgram != 0)
+        glUseProgram(mProgram);
 }
 
 void Shader::setMat4(const char* name, const glm::mat4& value) const
@@ -53,14 +61,34 @@ void Shader::setMat4(const char* name, const glm::mat4& value) const
     glUniformMatrix4fv(glGetUniformLocation(mProgram, name), 1, GL_FALSE, &value[0][0]);
 }
 
+void Shader::setVec4(const char* name, const glm::vec4& value) const
+{
+    glUniform4fv(glGetUniformLocation(mProgram, name), 1, &value[0]);
+}
+
 void Shader::setVec3(const char* name, const glm::vec3& value) const
 {
     glUniform3fv(glGetUniformLocation(mProgram, name), 1, &value[0]);
 }
 
+void Shader::setVec2(const char* name, const glm::vec2& value) const
+{
+    glUniform2fv(glGetUniformLocation(mProgram, name), 1, &value[0]);
+}
+
 void Shader::setFloat(const char* name, float value) const
 {
     glUniform1f(glGetUniformLocation(mProgram, name), value);
+}
+
+void Shader::setInt(const char* name, int value) const
+{
+    glUniform1i(glGetUniformLocation(mProgram, name), value);
+}
+
+void Shader::setBool(const char* name, bool value) const
+{
+    glUniform1i(glGetUniformLocation(mProgram, name), value ? 1 : 0);
 }
 
 GLuint Shader::compileStage(GLenum stage, const char* source)
