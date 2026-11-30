@@ -1,4 +1,5 @@
 #include "core/Window.h"
+#include "core/Input.h"
 #include <iostream>
 
 Window::~Window()
@@ -45,6 +46,7 @@ bool Window::init(int width, int height, const std::string& title)
 
     glfwSwapInterval(1); // Enable VSync
 
+    glEnable(GL_MULTISAMPLE);
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LESS);
     glEnable(GL_CULL_FACE);
@@ -54,6 +56,8 @@ bool Window::init(int width, int height, const std::string& title)
 
     int fbWidth, fbHeight;
     glfwGetFramebufferSize(mWindow, &fbWidth, &fbHeight);
+    mWidth = fbWidth;
+    mHeight = fbHeight;
     glViewport(0, 0, fbWidth, fbHeight);
 
     return true;
@@ -97,17 +101,18 @@ void Window::setCursorCaptured(bool captured)
     if (mWindow)
     {
         glfwSetInputMode(mWindow, GLFW_CURSOR, captured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
-        if (glfwRawMouseMotionSupported() && captured)
+        if (glfwRawMouseMotionSupported())
         {
-            glfwSetInputMode(mWindow, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
+            glfwSetInputMode(mWindow, GLFW_RAW_MOUSE_MOTION, captured ? GLFW_TRUE : GLFW_FALSE);
         }
+        Input::resetMouseDelta();
     }
 }
 
 void Window::framebufferSizeCallback(GLFWwindow* window, int width, int height)
 {
     auto* self = static_cast<Window*>(glfwGetWindowUserPointer(window));
-    if (self)
+    if (self && width > 0 && height > 0)
     {
         self->mWidth = width;
         self->mHeight = height;

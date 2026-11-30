@@ -8,6 +8,7 @@ class Input
 public:
     static void init(GLFWwindow* window);
     static void newFrame();
+    static void resetMouseDelta();
 
     static bool isKeyDown(int key);
     static bool isKeyPressed(int key);

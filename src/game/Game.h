@@ -7,6 +7,7 @@
 #include "game/Player.h"
 #include "game/EnemyManager.h"
 #include "game/Pickup.h"
+#include "game/HighScore.h"
 #include "fx/ParticleSystem.h"
 #include "fx/TracerRenderer.h"
 #include "fx/DecalSystem.h"
@@ -42,6 +43,9 @@ private:
     EnemyManager mEnemyManager;
     std::vector<Pickup> mPickups;
 
+    HighScoreManager mHighScores;
+    MatchSummary mLastSummary{};
+
     ParticleSystem mParticles;
     TracerRenderer mTracers;
     DecalSystem mDecals;
@@ -53,7 +57,6 @@ private:
 
     Shader mWorldShader;
     Shader mEntityShader;
-    Shader mViewmodelShader;
 
     int mTargetKills = 25;
     float mMatchTimer = 0.0f;

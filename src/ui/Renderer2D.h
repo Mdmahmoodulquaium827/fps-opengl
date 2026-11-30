@@ -20,6 +20,9 @@ public:
     void drawLine(float x1, float y1, float x2, float y2, const glm::vec4& color, float thickness = 1.0f);
     void drawCircle(float cx, float cy, float radius, const glm::vec4& color, int segments = 16);
     void drawTexturedRect(float x, float y, float w, float h, GLuint textureId, const glm::vec4& color = glm::vec4(1.0f));
+    void drawTexturedQuadUV(float x0, float y0, float x1, float y1,
+                            float u0, float v0, float u1, float v1,
+                            GLuint textureId, const glm::vec4& color);
 
 private:
     void flush();

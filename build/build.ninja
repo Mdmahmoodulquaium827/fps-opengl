@@ -12,7 +12,7 @@
 
 # =============================================================================
 # Project: fps_shooting
-# Configurations: Debug
+# Configurations: Release
 # =============================================================================
 
 #############################################
@@ -24,7 +24,7 @@ ninja_required_version = 1.8
 #############################################
 # Set configuration variable for custom commands.
 
-CONFIGURATION = Debug
+CONFIGURATION = Release
 # =============================================================================
 # Include auxiliary files.
 
@@ -49,244 +49,262 @@ cmake_ninja_workdir = E$:/Code/fps-opengl/build/
 
 build cmake_object_order_depends_target_fps_shooting: phony || .
 
-build CMakeFiles/fps_shooting.dir/src/core/Camera.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/core/Camera.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/core/Audio.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/core/Audio.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
+  DEP_FILE = CMakeFiles\fps_shooting.dir\src\core\Audio.cpp.obj.d
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
+  INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
+  OBJECT_DIR = CMakeFiles\fps_shooting.dir
+  OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\core
+  TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
+
+build CMakeFiles/fps_shooting.dir/src/core/Camera.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/core/Camera.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\core\Camera.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\core
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/core/Input.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/core/Input.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/core/Input.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/core/Input.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\core\Input.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\core
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/core/Mesh.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/core/Mesh.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/core/Mesh.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/core/Mesh.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\core\Mesh.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\core
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/core/Shader.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/core/Shader.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/core/Shader.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/core/Shader.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\core\Shader.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\core
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/core/Texture.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/core/Texture.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/core/Texture.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/core/Texture.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\core\Texture.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\core
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/core/Time.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/core/Time.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/core/Time.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/core/Time.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\core\Time.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\core
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/core/Window.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/core/Window.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/core/Window.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/core/Window.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\core\Window.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\core
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/fx/DecalSystem.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/fx/DecalSystem.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/fx/DecalSystem.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/fx/DecalSystem.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\fx\DecalSystem.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\fx
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/fx/ParticleSystem.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/fx/ParticleSystem.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/fx/ParticleSystem.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/fx/ParticleSystem.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\fx\ParticleSystem.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\fx
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/fx/ScreenFX.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/fx/ScreenFX.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/fx/ScreenFX.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/fx/ScreenFX.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\fx\ScreenFX.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\fx
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/fx/TracerRenderer.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/fx/TracerRenderer.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/fx/TracerRenderer.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/fx/TracerRenderer.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\fx\TracerRenderer.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\fx
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/game/Enemy.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/game/Enemy.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/game/Enemy.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/game/Enemy.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\game\Enemy.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\game
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/game/EnemyManager.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/game/EnemyManager.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/game/EnemyManager.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/game/EnemyManager.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\game\EnemyManager.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\game
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/game/Game.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/game/Game.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/game/Game.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/game/Game.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\game\Game.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\game
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/game/Pickup.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/game/Pickup.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/game/HighScore.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/game/HighScore.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
+  DEP_FILE = CMakeFiles\fps_shooting.dir\src\game\HighScore.cpp.obj.d
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
+  INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
+  OBJECT_DIR = CMakeFiles\fps_shooting.dir
+  OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\game
+  TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
+
+build CMakeFiles/fps_shooting.dir/src/game/Pickup.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/game/Pickup.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\game\Pickup.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\game
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/game/Player.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/game/Player.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/game/Player.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/game/Player.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\game\Player.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\game
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/game/Weapon.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/game/Weapon.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/game/Weapon.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/game/Weapon.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\game\Weapon.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\game
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/main.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/main.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/main.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/main.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\main.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/ui/HUD.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/ui/HUD.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/ui/HUD.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/ui/HUD.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\ui\HUD.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\ui
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/ui/Menu.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/ui/Menu.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/ui/Menu.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/ui/Menu.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\ui\Menu.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\ui
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/ui/Renderer2D.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/ui/Renderer2D.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/ui/Renderer2D.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/ui/Renderer2D.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\ui\Renderer2D.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\ui
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/ui/Text.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/ui/Text.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/ui/Text.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/ui/Text.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\ui\Text.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\ui
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/world/Map.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/world/Map.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/world/Map.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/world/Map.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\world\Map.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\world
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/world/MapGen.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/world/MapGen.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/world/MapGen.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/world/MapGen.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\world\MapGen.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\world
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/world/MapRenderer.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/world/MapRenderer.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/world/MapRenderer.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/world/MapRenderer.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\world\MapRenderer.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\world
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/src/world/TextureGen.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/src/world/TextureGen.cpp || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/src/world/TextureGen.cpp.obj: CXX_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/src/world/TextureGen.cpp || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\src\world\TextureGen.cpp.obj.d
-  FLAGS = -g -std=gnu++17
+  FLAGS = -O3 -DNDEBUG -s -std=gnu++17
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\src\world
   TARGET_SUPPORT_DIR = CMakeFiles\fps_shooting.dir
 
-build CMakeFiles/fps_shooting.dir/external/glad/src/glad.c.obj: C_COMPILER__fps_shooting_unscanned_Debug E$:/Code/fps-opengl/external/glad/src/glad.c || cmake_object_order_depends_target_fps_shooting
-  CONFIG = Debug
+build CMakeFiles/fps_shooting.dir/external/glad/src/glad.c.obj: C_COMPILER__fps_shooting_unscanned_Release E$:/Code/fps-opengl/external/glad/src/glad.c || cmake_object_order_depends_target_fps_shooting
+  CONFIG = Release
   DEP_FILE = CMakeFiles\fps_shooting.dir\external\glad\src\glad.c.obj.d
-  FLAGS = -g -std=gnu11
+  FLAGS = -O3 -DNDEBUG -s -std=gnu11
   INCLUDES = -IE:/Code/fps-opengl/src -IE:/Code/fps-opengl/external/glad/include -IE:/Code/fps-opengl/external/stb
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   OBJECT_FILE_DIR = CMakeFiles\fps_shooting.dir\external\glad\src
@@ -300,11 +318,11 @@ build CMakeFiles/fps_shooting.dir/external/glad/src/glad.c.obj: C_COMPILER__fps_
 #############################################
 # Link the executable fps shooting.exe
 
-build fps$ shooting.exe: CXX_EXECUTABLE_LINKER__fps_shooting_Debug CMakeFiles/fps_shooting.dir/src/core/Camera.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Input.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Mesh.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Shader.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Texture.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Time.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Window.cpp.obj CMakeFiles/fps_shooting.dir/src/fx/DecalSystem.cpp.obj CMakeFiles/fps_shooting.dir/src/fx/ParticleSystem.cpp.obj CMakeFiles/fps_shooting.dir/src/fx/ScreenFX.cpp.obj CMakeFiles/fps_shooting.dir/src/fx/TracerRenderer.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Enemy.cpp.obj CMakeFiles/fps_shooting.dir/src/game/EnemyManager.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Game.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Pickup.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Player.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Weapon.cpp.obj CMakeFiles/fps_shooting.dir/src/main.cpp.obj CMakeFiles/fps_shooting.dir/src/ui/HUD.cpp.obj CMakeFiles/fps_shooting.dir/src/ui/Menu.cpp.obj CMakeFiles/fps_shooting.dir/src/ui/Renderer2D.cpp.obj CMakeFiles/fps_shooting.dir/src/ui/Text.cpp.obj CMakeFiles/fps_shooting.dir/src/world/Map.cpp.obj CMakeFiles/fps_shooting.dir/src/world/MapGen.cpp.obj CMakeFiles/fps_shooting.dir/src/world/MapRenderer.cpp.obj CMakeFiles/fps_shooting.dir/src/world/TextureGen.cpp.obj CMakeFiles/fps_shooting.dir/external/glad/src/glad.c.obj | C$:/msys64/ucrt64/lib/libglfw3.a
-  CONFIG = Debug
-  FLAGS = -g
-  LINK_FLAGS = -static -static-libgcc -static-libstdc++
-  LINK_LIBRARIES = C:/msys64/ucrt64/lib/libglfw3.a  -lopengl32  -lgdi32  -luser32  -lkernel32  -lshell32  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+build fps$ shooting.exe: CXX_EXECUTABLE_LINKER__fps_shooting_Release CMakeFiles/fps_shooting.dir/src/core/Audio.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Camera.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Input.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Mesh.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Shader.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Texture.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Time.cpp.obj CMakeFiles/fps_shooting.dir/src/core/Window.cpp.obj CMakeFiles/fps_shooting.dir/src/fx/DecalSystem.cpp.obj CMakeFiles/fps_shooting.dir/src/fx/ParticleSystem.cpp.obj CMakeFiles/fps_shooting.dir/src/fx/ScreenFX.cpp.obj CMakeFiles/fps_shooting.dir/src/fx/TracerRenderer.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Enemy.cpp.obj CMakeFiles/fps_shooting.dir/src/game/EnemyManager.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Game.cpp.obj CMakeFiles/fps_shooting.dir/src/game/HighScore.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Pickup.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Player.cpp.obj CMakeFiles/fps_shooting.dir/src/game/Weapon.cpp.obj CMakeFiles/fps_shooting.dir/src/main.cpp.obj CMakeFiles/fps_shooting.dir/src/ui/HUD.cpp.obj CMakeFiles/fps_shooting.dir/src/ui/Menu.cpp.obj CMakeFiles/fps_shooting.dir/src/ui/Renderer2D.cpp.obj CMakeFiles/fps_shooting.dir/src/ui/Text.cpp.obj CMakeFiles/fps_shooting.dir/src/world/Map.cpp.obj CMakeFiles/fps_shooting.dir/src/world/MapGen.cpp.obj CMakeFiles/fps_shooting.dir/src/world/MapRenderer.cpp.obj CMakeFiles/fps_shooting.dir/src/world/TextureGen.cpp.obj CMakeFiles/fps_shooting.dir/external/glad/src/glad.c.obj | C$:/msys64/ucrt64/lib/libglfw3.a
+  CONFIG = Release
+  FLAGS = -O3 -DNDEBUG -s
+  LINK_FLAGS = -static -static-libgcc -static-libstdc++ -mwindows
+  LINK_LIBRARIES = C:/msys64/ucrt64/lib/libglfw3.a  -lopengl32  -lgdi32  -luser32  -lkernel32  -lshell32  -lwinmm  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\fps_shooting.dir
   POST_BUILD = cd .
   PRE_LINK = cd .

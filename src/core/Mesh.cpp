@@ -1,4 +1,5 @@
 #include "core/Mesh.h"
+#include <algorithm>
 #include <cmath>
 
 #ifndef M_PI
@@ -12,13 +13,17 @@ Mesh::~Mesh()
 
 Mesh::Mesh(Mesh&& other) noexcept
     : mVAO(other.mVAO), mVBO(other.mVBO), mEBO(other.mEBO),
-      mIndexCount(other.mIndexCount), mVertexCount(other.mVertexCount), mIsDynamic(other.mIsDynamic)
+      mIndexCount(other.mIndexCount), mVertexCount(other.mVertexCount),
+      mVertexCapacity(other.mVertexCapacity), mIndexCapacity(other.mIndexCapacity),
+      mIsDynamic(other.mIsDynamic)
 {
     other.mVAO = 0;
     other.mVBO = 0;
     other.mEBO = 0;
     other.mIndexCount = 0;
     other.mVertexCount = 0;
+    other.mVertexCapacity = 0;
+    other.mIndexCapacity = 0;
 }
 
 Mesh& Mesh::operator=(Mesh&& other) noexcept
@@ -31,6 +36,8 @@ Mesh& Mesh::operator=(Mesh&& other) noexcept
         mEBO = other.mEBO;
         mIndexCount = other.mIndexCount;
         mVertexCount = other.mVertexCount;
+        mVertexCapacity = other.mVertexCapacity;
+        mIndexCapacity = other.mIndexCapacity;
         mIsDynamic = other.mIsDynamic;
 
         other.mVAO = 0;
@@ -38,6 +45,8 @@ Mesh& Mesh::operator=(Mesh&& other) noexcept
         other.mEBO = 0;
         other.mIndexCount = 0;
         other.mVertexCount = 0;
+        other.mVertexCapacity = 0;
+        other.mIndexCapacity = 0;
     }
     return *this;
 }
@@ -61,15 +70,40 @@ void Mesh::release()
     }
     mIndexCount = 0;
     mVertexCount = 0;
+    mVertexCapacity = 0;
+    mIndexCapacity = 0;
+}
+
+void Mesh::configureVertexAttributes()
+{
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, position)));
+
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, normal)));
+
+    glEnableVertexAttribArray(2);
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, texCoord)));
+
+    glEnableVertexAttribArray(3);
+    glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, color)));
 }
 
 void Mesh::setup(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, bool isDynamic)
 {
+    if (isDynamic)
+    {
+        uploadDynamic(vertices, indices);
+        return;
+    }
+
     release();
 
-    mIsDynamic = isDynamic;
+    mIsDynamic = false;
     mVertexCount = vertices.size();
     mIndexCount = indices.size();
+    mVertexCapacity = mVertexCount;
+    mIndexCapacity = mIndexCount;
 
     glGenVertexArrays(1, &mVAO);
     glGenBuffers(1, &mVBO);
@@ -81,53 +115,73 @@ void Mesh::setup(const std::vector<Vertex>& vertices, const std::vector<unsigned
     glBindVertexArray(mVAO);
 
     glBindBuffer(GL_ARRAY_BUFFER, mVBO);
-    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), vertices.data(),
-                 isDynamic ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), vertices.data(), GL_STATIC_DRAW);
 
     if (!indices.empty())
     {
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mEBO);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), indices.data(),
-                     isDynamic ? GL_DYNAMIC_DRAW : GL_STATIC_DRAW);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), indices.data(), GL_STATIC_DRAW);
     }
 
-    // Vertex attributes
-    // 0: Position
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, position)));
+    configureVertexAttributes();
 
-    // 1: Normal
-    glEnableVertexAttribArray(1);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, normal)));
+    glBindVertexArray(0);
+}
 
-    // 2: TexCoord
-    glEnableVertexAttribArray(2);
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, texCoord)));
+void Mesh::uploadDynamic(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices)
+{
+    mIsDynamic = true;
+    mVertexCount = vertices.size();
+    mIndexCount = indices.size();
 
-    // 3: Color
-    glEnableVertexAttribArray(3);
-    glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, color)));
+    if (mVAO == 0)
+    {
+        glGenVertexArrays(1, &mVAO);
+        glGenBuffers(1, &mVBO);
+        glGenBuffers(1, &mEBO);
+
+        glBindVertexArray(mVAO);
+        glBindBuffer(GL_ARRAY_BUFFER, mVBO);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mEBO);
+        configureVertexAttributes();
+        glBindVertexArray(0);
+    }
+
+    glBindVertexArray(mVAO);
+
+    glBindBuffer(GL_ARRAY_BUFFER, mVBO);
+    if (mVertexCount > mVertexCapacity)
+    {
+        mVertexCapacity = std::max(mVertexCount * 2, static_cast<size_t>(256));
+        glBufferData(GL_ARRAY_BUFFER, mVertexCapacity * sizeof(Vertex), nullptr, GL_STREAM_DRAW);
+    }
+    else
+    {
+        // Orphan previous buffer storage to avoid implicit driver synchronization stalls
+        glBufferData(GL_ARRAY_BUFFER, mVertexCapacity * sizeof(Vertex), nullptr, GL_STREAM_DRAW);
+    }
+    if (mVertexCount > 0)
+    {
+        glBufferSubData(GL_ARRAY_BUFFER, 0, mVertexCount * sizeof(Vertex), vertices.data());
+    }
+
+    if (mIndexCount > 0)
+    {
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mEBO);
+        if (mIndexCount > mIndexCapacity)
+        {
+            mIndexCapacity = std::max(mIndexCount * 2, static_cast<size_t>(384));
+        }
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, mIndexCapacity * sizeof(unsigned int), nullptr, GL_STREAM_DRAW);
+        glBufferSubData(GL_ELEMENT_ARRAY_BUFFER, 0, mIndexCount * sizeof(unsigned int), indices.data());
+    }
 
     glBindVertexArray(0);
 }
 
 void Mesh::update(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices)
 {
-    mVertexCount = vertices.size();
-    mIndexCount = indices.size();
-
-    glBindVertexArray(mVAO);
-
-    glBindBuffer(GL_ARRAY_BUFFER, mVBO);
-    glBufferSubData(GL_ARRAY_BUFFER, 0, vertices.size() * sizeof(Vertex), vertices.data());
-
-    if (!indices.empty() && mEBO != 0)
-    {
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mEBO);
-        glBufferSubData(GL_ELEMENT_ARRAY_BUFFER, 0, indices.size() * sizeof(unsigned int), indices.data());
-    }
-
-    glBindVertexArray(0);
+    uploadDynamic(vertices, indices);
 }
 
 void Mesh::draw(GLenum mode) const
@@ -139,7 +193,7 @@ void Mesh::draw(GLenum mode) const
     {
         glDrawElements(mode, static_cast<GLsizei>(mIndexCount), GL_UNSIGNED_INT, 0);
     }
-    else
+    else if (mVertexCount > 0)
     {
         glDrawArrays(mode, 0, static_cast<GLsizei>(mVertexCount));
     }
@@ -153,37 +207,31 @@ Mesh Mesh::createCube(const glm::vec3& size, const glm::vec4& color)
     float hz = size.z * 0.5f;
 
     std::vector<Vertex> vertices = {
-        // Front face (+Z)
         {{-hx, -hy,  hz}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f}, color},
         {{ hx, -hy,  hz}, {0.0f, 0.0f, 1.0f}, {1.0f, 0.0f}, color},
         {{ hx,  hy,  hz}, {0.0f, 0.0f, 1.0f}, {1.0f, 1.0f}, color},
         {{-hx,  hy,  hz}, {0.0f, 0.0f, 1.0f}, {0.0f, 1.0f}, color},
 
-        // Back face (-Z)
         {{ hx, -hy, -hz}, {0.0f, 0.0f, -1.0f}, {0.0f, 0.0f}, color},
         {{-hx, -hy, -hz}, {0.0f, 0.0f, -1.0f}, {1.0f, 0.0f}, color},
         {{-hx,  hy, -hz}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f}, color},
         {{ hx,  hy, -hz}, {0.0f, 0.0f, -1.0f}, {0.0f, 1.0f}, color},
 
-        // Left face (-X)
         {{-hx, -hy, -hz}, {-1.0f, 0.0f, 0.0f}, {0.0f, 0.0f}, color},
         {{-hx, -hy,  hz}, {-1.0f, 0.0f, 0.0f}, {1.0f, 0.0f}, color},
         {{-hx,  hy,  hz}, {-1.0f, 0.0f, 0.0f}, {1.0f, 1.0f}, color},
         {{-hx,  hy, -hz}, {-1.0f, 0.0f, 0.0f}, {0.0f, 1.0f}, color},
 
-        // Right face (+X)
         {{ hx, -hy,  hz}, {1.0f, 0.0f, 0.0f}, {0.0f, 0.0f}, color},
         {{ hx, -hy, -hz}, {1.0f, 0.0f, 0.0f}, {1.0f, 0.0f}, color},
         {{ hx,  hy, -hz}, {1.0f, 0.0f, 0.0f}, {1.0f, 1.0f}, color},
         {{ hx,  hy,  hz}, {1.0f, 0.0f, 0.0f}, {0.0f, 1.0f}, color},
 
-        // Top face (+Y)
         {{-hx,  hy,  hz}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f}, color},
         {{ hx,  hy,  hz}, {0.0f, 1.0f, 0.0f}, {1.0f, 0.0f}, color},
         {{ hx,  hy, -hz}, {0.0f, 1.0f, 0.0f}, {1.0f, 1.0f}, color},
         {{-hx,  hy, -hz}, {0.0f, 1.0f, 0.0f}, {0.0f, 1.0f}, color},
 
-        // Bottom face (-Y)
         {{-hx, -hy, -hz}, {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f}, color},
         {{ hx, -hy, -hz}, {0.0f, -1.0f, 0.0f}, {1.0f, 0.0f}, color},
         {{ hx, -hy,  hz}, {0.0f, -1.0f, 0.0f}, {1.0f, 1.0f}, color},
@@ -191,12 +239,12 @@ Mesh Mesh::createCube(const glm::vec3& size, const glm::vec4& color)
     };
 
     std::vector<unsigned int> indices = {
-        0,  1,  2,  2,  3,  0,  // Front
-        4,  5,  6,  6,  7,  4,  // Back
-        8,  9,  10, 10, 11, 8,  // Left
-        12, 13, 14, 14, 15, 12, // Right
-        16, 17, 18, 18, 19, 16, // Top
-        20, 21, 22, 22, 23, 20  // Bottom
+        0,  1,  2,  2,  3,  0,
+        4,  5,  6,  6,  7,  4,
+        8,  9,  10, 10, 11, 8,
+        12, 13, 14, 14, 15, 12,
+        16, 17, 18, 18, 19, 16,
+        20, 21, 22, 22, 23, 20
     };
 
     Mesh mesh;
@@ -230,7 +278,6 @@ Mesh Mesh::createCylinder(float radius, float height, int segments, const glm::v
 
     float hh = height * 0.5f;
 
-    // Side vertices
     for (int i = 0; i <= segments; ++i)
     {
         float angle = static_cast<float>(i) * 2.0f * static_cast<float>(M_PI) / static_cast<float>(segments);
@@ -238,9 +285,7 @@ Mesh Mesh::createCylinder(float radius, float height, int segments, const glm::v
         float z = sinf(angle);
         float u = static_cast<float>(i) / static_cast<float>(segments);
 
-        // Top edge
         vertices.push_back({{x * radius, hh, z * radius}, {x, 0.0f, z}, {u, 1.0f}, color});
-        // Bottom edge
         vertices.push_back({{x * radius, -hh, z * radius}, {x, 0.0f, z}, {u, 0.0f}, color});
     }
 
@@ -260,7 +305,6 @@ Mesh Mesh::createCylinder(float radius, float height, int segments, const glm::v
         indices.push_back(b2);
     }
 
-    // Top cap
     unsigned int topCenterIdx = static_cast<unsigned int>(vertices.size());
     vertices.push_back({{0.0f, hh, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.5f, 0.5f}, color});
     for (int i = 0; i <= segments; ++i)
@@ -277,7 +321,6 @@ Mesh Mesh::createCylinder(float radius, float height, int segments, const glm::v
         indices.push_back(topCenterIdx + 2 + i);
     }
 
-    // Bottom cap
     unsigned int bottomCenterIdx = static_cast<unsigned int>(vertices.size());
     vertices.push_back({{0.0f, -hh, 0.0f}, {0.0f, -1.0f, 0.0f}, {0.5f, 0.5f}, color});
     for (int i = 0; i <= segments; ++i)
