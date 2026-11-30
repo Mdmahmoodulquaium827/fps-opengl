@@ -73,3 +73,9 @@ Built as an optimized `Release` `WIN32` binary with **full static linking** (`-s
 - **Direct Executable**: Double-click **`fps shooting.exe`** in the project root folder.
 - **Run Batch File**: Double-click **`run.bat`**.
 - **Rebuild Anytime**: Double-click **`build.bat`** (auto-configures CMake `Release` build and updates `fps shooting.exe`).
+
+---
+
+## 📚 Technical Report & Study Guide
+
+See [**PROJECT_REPORT.md**](PROJECT_REPORT.md) for the complete architecture, OpenGL 3.3 Core pipeline, GLSL lighting & fog equations, VAO/VBO/EBO memory layouts, DDA raycasting, elevation-aware BFS bot AI, procedural texture/audio synthesis, and study/viva Q&A.
