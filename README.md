@@ -1,6 +1,8 @@
 # 🎮 FPS Shooter — Tactical Single-Player FPS
 
 A tactical single-player first-person shooter built from scratch in modern **C++17** and **OpenGL 3.3 Core (GLSL Shaders)**, based on the modular engine rewrite plan. Features 3 tactical combat maps with open skies, climbable cover, active teleporters, and dynamic lighting; 3 signature silenced weapons (Ghost, Spectre, Phantom) with crouch & right-click ADS zoom; autonomous BFS-pathfinding bot enemies with strictly halal character design; procedural polyphonic audio; 3 difficulty levels; automatic refills on enemy defeat; and zero-dependency standalone execution.
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/d34fdbc1-62b3-45c4-ad09-ed4056359809" />
+
 
 ---
 
