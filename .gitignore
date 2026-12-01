@@ -1,2 +1,84 @@
-/.freebuff
+# ==========================================
+# Build Directories & CMake / Ninja Outputs
+# ==========================================
 /build/
+/build-*/
+/out/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+build.ninja
+rules.ninja
+.ninja_deps
+.ninja_log
+compile_commands.json
+_deps/
+
+# ==========================================
+# Compiled Object, Symbol & Binary Files
+# ==========================================
+*.o
+*.obj
+*.lo
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exp
+*.pdb
+*.ilk
+*.idb
+*.ipdb
+*.iobj
+*.pch
+*.gch
+*.res
+*.aps
+*.exe
+
+# Keep standalone single-file release executable in root for zero-setup Windows runs
+# (Comment out the line below if you also want to exclude the root .exe from Git)
+!/fps shooting.exe
+
+# ==========================================
+# Runtime Game Saves, Crash Dumps & Logs
+# ==========================================
+fps_highscore.dat
+*.dat
+*.sav
+*.log
+*.dmp
+
+# ==========================================
+# IDEs, Editors & Local Agent Folders
+# ==========================================
+/.vscode/
+/.vs/
+/.idea/
+/.clangd/
+/.cache/
+/.freebuff
+/.gemini/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vcxproj*
+
+# ==========================================
+# OS & Temporary Files
+# ==========================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.swp
+*~

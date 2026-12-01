@@ -18,11 +18,18 @@ endif()
 
 file(GLOB_RECURSE GAME_SOURCES CONFIGURE_DEPENDS src/*.cpp)
 
+set(APP_RESOURCES "")
+if(WIN32)
+    enable_language(RC)
+    set(APP_RESOURCES src/app.rc)
+endif()
+
 add_executable(
     fps_shooting
     WIN32
     ${GAME_SOURCES}
     external/glad/src/glad.c
+    ${APP_RESOURCES}
 )
 
 set_target_properties(fps_shooting PROPERTIES OUTPUT_NAME "fps shooting")
