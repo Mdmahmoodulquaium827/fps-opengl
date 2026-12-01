@@ -7,24 +7,32 @@
 
 enum class GameTexture
 {
-    // Bind textures
-    BindWall,
-    BindFloor,
-    BindTrim,
+    // Bind (Moroccan Desert Outpost)
+    BindFloorSand,
+    BindFloorMosaic,
+    BindFloorMetal,
+    BindWallSandstone,
+    BindWallAdobe,
 
-    // Haven textures
-    HavenWall,
-    HavenFloor,
-    HavenWood,
+    // Haven (Highland Monastery & Pagoda Gardens)
+    HavenFloorSlate,
+    HavenFloorGrass,
+    HavenFloorWood,
+    HavenWallMonastery,
+    HavenWallStone,
 
-    // Ascent textures
-    AscentWall,
-    AscentFloor,
-    AscentPlaster,
+    // Ascent (Floating Venetian Piazza & Palazzo)
+    AscentFloorCobble,
+    AscentFloorMarble,
+    AscentFloorTravertine,
+    AscentWallBrick,
+    AscentWallStucco,
 
-    // Common Valorant props
+    // Tactical Props & Shared Architectural Surfaces
     RadianiteCrate,
     MetalCrate,
+    WoodCrate,
+    StripedCanopy,
     CeilingTile,
     SiteA_Decal,
     SiteB_Decal,

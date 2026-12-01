@@ -44,6 +44,13 @@ void Input::newFrame()
     sScrollDelta = 0.0f;
 }
 
+void Input::resetMouseDelta()
+{
+    sFirstMouse = true;
+    sDeltaX = 0.0f;
+    sDeltaY = 0.0f;
+}
+
 bool Input::isKeyDown(int key)
 {
     if (key >= 0 && key <= GLFW_KEY_LAST)
@@ -116,7 +123,7 @@ void Input::cursorPosCallback(GLFWwindow* /*window*/, double xpos, double ypos)
     }
 
     sDeltaX += (x - sLastMouseX);
-    sDeltaY += (sLastMouseY - y); // Invert Y so up is positive
+    sDeltaY += (sLastMouseY - y);
 
     sLastMouseX = x;
     sLastMouseY = y;

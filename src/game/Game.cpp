@@ -1,6 +1,8 @@
 #include "game/Game.h"
+#include "core/Audio.h"
 #include "core/Input.h"
 #include "core/Time.h"
+#include "ui/Text.h"
 #include "world/MapGen.h"
 #include "world/TextureGen.h"
 #include <glm/gtc/matrix_transform.hpp>
@@ -29,7 +31,7 @@ void main()
 {
     vec4 worldPos = uModel * vec4(aPos, 1.0);
     vFragPos = worldPos.xyz;
-    vNormal = mat3(transpose(inverse(uModel))) * aNormal;
+    vNormal = mat3(uModel) * aNormal;
     vTexCoord = aTexCoord;
     vColor = aColor;
     gl_Position = uProjection * uView * worldPos;
@@ -49,11 +51,21 @@ uniform float uEmissive;
 uniform vec3 uViewPos;
 uniform vec3 uLightDir;
 
+uniform int uNumPointLights;
+uniform vec3 uPointLightPos[24];
+uniform vec3 uPointLightColor[24];
+uniform float uPointLightRadius[24];
+
+uniform vec3 uSunColor;
+uniform vec3 uAmbientColor;
+uniform vec3 uFogColor;
+uniform float uFogStart;
+uniform float uFogSpan;
+
 out vec4 FragColor;
 
 void main()
 {
-    // Emissive or sky rendering
     if (uEmissive > 0.6)
     {
         vec4 col = (uUseTexture == 1) ? texture(uTexture, vTexCoord) : vColor;
@@ -65,25 +77,35 @@ void main()
     vec3 lightDir = normalize(uLightDir);
 
     float diff = max(dot(norm, lightDir), 0.0);
-    vec3 sunColor = vec3(1.0, 0.98, 0.90);
-    vec3 ambient = vec3(0.35, 0.38, 0.44);
-    vec3 lighting = ambient + sunColor * (diff * 0.72);
+    vec3 lighting = uAmbientColor + uSunColor * (diff * 0.72);
+
+    for (int i = 0; i < uNumPointLights; ++i)
+    {
+        vec3 toLight = uPointLightPos[i] - vFragPos;
+        float d = length(toLight);
+        float rad = uPointLightRadius[i];
+        if (d < rad && d > 0.001)
+        {
+            float atten = 1.0 - (d / rad);
+            atten = atten * atten;
+            float pDiff = max(dot(norm, toLight / d), 0.0) * 0.7 + 0.3;
+            lighting += uPointLightColor[i] * (atten * pDiff * 0.85);
+        }
+    }
 
     vec3 viewDir = normalize(uViewPos - vFragPos);
     vec3 reflectDir = reflect(-lightDir, norm);
     float spec = pow(max(dot(viewDir, reflectDir), 0.0), 16.0);
-    vec3 specular = sunColor * (spec * 0.20);
+    vec3 specular = uSunColor * (spec * 0.18);
 
-    vec4 texColor = (uUseTexture == 1) ? texture(uTexture, vTexCoord) : vColor;
+    vec4 baseColor = (uUseTexture == 1) ? (texture(uTexture, vTexCoord) * vColor) : vColor;
 
-    vec3 finalRgb = texColor.rgb * lighting + specular + texColor.rgb * uEmissive;
+    vec3 finalRgb = baseColor.rgb * lighting + specular + baseColor.rgb * uEmissive;
 
-    // Atmospheric distance fog to match sky
     float dist = length(uViewPos - vFragPos);
-    float fogFactor = clamp((dist - 30.0) / 50.0, 0.0, 0.70);
-    vec3 fogColor = vec3(0.68, 0.78, 0.88);
+    float fogFactor = clamp((dist - uFogStart) / max(1.0, uFogSpan), 0.0, 0.66);
 
-    FragColor = vec4(mix(finalRgb, fogColor, fogFactor), texColor.a);
+    FragColor = vec4(mix(finalRgb, uFogColor, fogFactor), baseColor.a);
 }
 )";
 
@@ -107,7 +129,7 @@ void main()
 {
     vec4 worldPos = uModel * vec4(aPos, 1.0);
     vFragPos = worldPos.xyz;
-    vNormal = mat3(transpose(inverse(uModel))) * aNormal;
+    vNormal = normalize(mat3(uModel) * aNormal);
     vTexCoord = aTexCoord;
     vColor = aColor;
     gl_Position = uProjection * uView * worldPos;
@@ -125,23 +147,29 @@ uniform int uUseTexture;
 uniform float uEmissive;
 uniform vec3 uViewPos;
 uniform vec3 uLightDir;
+uniform vec3 uSunColor;
+uniform vec3 uAmbientColor;
 
 out vec4 FragColor;
 
 void main()
 {
+    if (uEmissive >= 0.95)
+    {
+        FragColor = vColor;
+        return;
+    }
+
     vec3 norm = normalize(vNormal);
     vec3 lightDir = normalize(uLightDir);
 
     float diff = max(dot(norm, lightDir), 0.0);
-    vec3 sunColor = vec3(1.0, 0.98, 0.92);
-    vec3 ambient = vec3(0.35, 0.38, 0.45);
-    vec3 lighting = ambient + sunColor * (diff * 0.65);
+    vec3 lighting = uAmbientColor + uSunColor * (diff * 0.65);
 
     vec3 viewDir = normalize(uViewPos - vFragPos);
     vec3 reflectDir = reflect(-lightDir, norm);
     float spec = pow(max(dot(viewDir, reflectDir), 0.0), 32.0);
-    vec3 specular = sunColor * (spec * 0.35);
+    vec3 specular = uSunColor * (spec * 0.32);
 
     vec3 finalRgb = vColor.rgb * lighting + specular + vColor.rgb * uEmissive;
     FragColor = vec4(finalRgb, vColor.a);
@@ -156,11 +184,12 @@ Game::Game()
 
 Game::~Game()
 {
+    Enemy::shutdownSharedMeshes();
+    Audio::shutdown();
 }
 
 bool Game::init()
 {
-    // Window title renamed to "FPS Shooter"
     if (!mWindow.init(1280, 720, "FPS Shooter"))
     {
         return false;
@@ -168,6 +197,8 @@ bool Game::init()
 
     Input::init(mWindow.getHandle());
     Time::init();
+    Audio::init();
+    mHighScores.load();
 
     if (!mWorldShader.loadFromSource(kWorldVert, kWorldFrag))
     {
@@ -179,19 +210,16 @@ bool Game::init()
         std::cerr << "Failed to compile entity shader\n";
         return false;
     }
-    if (!mViewmodelShader.loadFromSource(kEntityVert, kEntityFrag))
-    {
-        std::cerr << "Failed to compile viewmodel shader\n";
-        return false;
-    }
 
     if (!mRenderer2D.init())
     {
         std::cerr << "Failed to initialize 2D renderer\n";
         return false;
     }
-    mPlayer.init();
+    Text::init();
 
+    mPlayer.init();
+    Enemy::initSharedMeshes();
     TextureManager::get().init();
 
     loadMap(mCurrentMapId);
@@ -211,6 +239,7 @@ void Game::loadMap(MapId id)
     mParticles.clear();
     mTracers.clear();
     mDecals.clear();
+    mScreenFX.reset();
     mMatchTimer = 0.0f;
 }
 
@@ -243,45 +272,59 @@ void Game::handlePlayerShooting()
     if (trigger && weapon->canShoot())
     {
         weapon->shoot();
-        mScreenFX.addScreenShake(weapon->getDef().recoilKick * 0.12f);
+        mScreenFX.addScreenShake(weapon->getDef().recoilKick * 0.10f);
 
         Camera& cam = mPlayer.getCamera();
         glm::vec3 origin = cam.getEyePosition();
         glm::vec3 fwd = cam.getForward();
 
         float spread = weapon->getDef().spread;
-        if (mPlayer.isMoving()) spread *= 2.2f;
-        if (!mPlayer.isGrounded()) spread *= 3.5f;
+        if (mPlayer.isMoving())    spread *= 2.0f;
+        if (!mPlayer.isGrounded()) spread *= 3.2f;
+        if (mPlayer.isCrouching()) spread *= 0.60f;
+        if (mPlayer.isADS())       spread *= 0.60f;
 
         fwd += cam.getRight() * Math::randomFloat(-spread, spread);
         fwd += cam.getUp() * Math::randomFloat(-spread, spread);
         fwd = glm::normalize(fwd);
 
-        glm::vec3 muzzle = origin + cam.getForward() * 0.6f + cam.getRight() * 0.22f - cam.getUp() * 0.18f;
+        glm::vec3 muzzle = origin + cam.getForward() * 0.55f + cam.getRight() * (mPlayer.isADS() ? 0.08f : 0.22f) - cam.getUp() * 0.16f;
 
-        float hitDist = 200.0f;
-        glm::vec3 hitPoint = origin + fwd * hitDist;
+        constexpr float kMaxRange = 150.0f;
+        glm::vec3 wallHitPoint(0.0f);
+        glm::vec3 wallHitNormal(0.0f, 1.0f, 0.0f);
+        float wallDist = kMaxRange;
+        bool hitWall = mMap.raycast(origin, fwd, kMaxRange, wallHitPoint, wallHitNormal, &wallDist);
+
+        float enemyDist = wallDist;
+        glm::vec3 hitPoint = hitWall ? wallHitPoint : (origin + fwd * kMaxRange);
         bool headshot = false;
-        EnemyType killedType;
+        bool hitShield = false;
+        EnemyType killedType = EnemyType::Scout;
         bool killed = false;
 
-        int dmg = headshot ? weapon->getDef().damageHead : weapon->getDef().damageBody;
-        bool hitEnemy = mEnemyManager.checkRayHit(origin, fwd, 150.0f, dmg, hitDist, hitPoint, headshot, killedType, killed);
+        float falloff = (weapon->getType() == WeaponType::Spectre) ? 0.72f : 0.85f;
+        bool hitEnemy = mEnemyManager.checkRayHit(
+            origin, fwd, wallDist,
+            weapon->getDef().damageBody, weapon->getDef().damageHead, falloff,
+            enemyDist, hitPoint, headshot, hitShield, killedType, killed
+        );
 
         if (hitEnemy)
         {
             mScreenFX.triggerHitMarker(headshot);
-            mParticles.spawn(hitPoint, -fwd, 0, headshot ? 12 : 6);
+            Audio::play(headshot ? SoundEffect::HeadshotDink : SoundEffect::HitMarker, headshot ? 0.90f : 0.65f);
+
+            mParticles.spawn(hitPoint, -fwd, hitShield ? 0 : 1, headshot ? 12 : 6);
 
             if (killed)
             {
-                mPlayer.addKill();
+                mPlayer.addKill(headshot);
+                Audio::play(SoundEffect::KillChime, 0.85f);
 
-                // AUTOMATIC HEALTH & AMMO REFILL UPON ENEMY DEFEAT!
                 mPlayer.heal(30);
                 mPlayer.addAmmo(30);
 
-                // Healing sparkle effect around player
                 mParticles.spawnEliminationBurst(mPlayer.getPosition(), glm::vec4(0.2f, 0.95f, 0.4f, 1.0f), 15);
 
                 const char* typeNames[] = {"SCOUT", "ENFORCER", "SENTINEL", "SNIPER"};
@@ -290,21 +333,25 @@ void Game::handlePlayerShooting()
 
                 if (mPlayer.getKills() >= mTargetKills)
                 {
+                    mLastSummary = mHighScores.submitVictory(
+                        mCurrentMapId, mDifficulty, mMatchTimer,
+                        mPlayer.getKills(), mPlayer.getHeadshotKills()
+                    );
+                    if (mLastSummary.isNewBestTime || mLastSummary.isNewHighScore)
+                    {
+                        Audio::play(SoundEffect::NewRecord, 0.95f);
+                    }
                     mState = GameState::Victory;
                     mWindow.setCursorCaptured(false);
                 }
             }
         }
-        else
+        else if (hitWall)
         {
-            glm::vec3 wallHitPoint, wallHitNormal;
-            if (mMap.raycast(origin, fwd, 150.0f, wallHitPoint, wallHitNormal))
-            {
-                hitPoint = wallHitPoint;
-                mParticles.spawn(hitPoint, wallHitNormal, 1, 5);
-                mParticles.spawn(hitPoint, wallHitNormal, 2, 2);
-                mDecals.addDecal(hitPoint, wallHitNormal, 0.08f);
-            }
+            hitPoint = wallHitPoint;
+            mParticles.spawn(hitPoint, wallHitNormal, 1, 5);
+            mParticles.spawn(hitPoint, wallHitNormal, 2, 2);
+            mDecals.addDecal(hitPoint, wallHitNormal, 0.08f);
         }
 
         glm::vec4 tracerColor(0.0f, 0.95f, 0.95f, 1.0f);
@@ -314,13 +361,18 @@ void Game::handlePlayerShooting()
 
 void Game::update(float dt)
 {
+    if (Input::isKeyPressed(GLFW_KEY_V))
+    {
+        Audio::toggleMute();
+    }
+
     GameState prevState = mState;
     MapId prevMap = mCurrentMapId;
     Difficulty prevDiff = mDifficulty;
 
     mMenu.update(dt, mState, mCurrentMapId, mDifficulty, mPlayer);
 
-    // If map or difficulty changed in menu
+    // Changing map or difficulty starts a fresh fair timed run
     if (mCurrentMapId != prevMap || mDifficulty != prevDiff)
     {
         mEnemyManager.setDifficulty(mDifficulty);
@@ -348,15 +400,45 @@ void Game::update(float dt)
         mMatchTimer += dt;
 
         mPlayer.update(dt, mMap);
+
+        // Spawn dropped magazine particle in world space when reload ejects mag
+        if (Weapon* w = mPlayer.getActiveWeapon(); w && w->consumeMagEjected())
+        {
+            const Camera& cam = mPlayer.getCamera();
+            glm::vec3 magPos = cam.getEyePosition() + cam.getForward() * 0.42f + cam.getRight() * 0.14f - cam.getUp() * 0.26f;
+            mParticles.spawn(magPos, -cam.getUp(), 3, 2);
+        }
+
+        glm::vec3 warpFrom(0.0f), warpTo(0.0f);
+        if (mPlayer.updateTeleporters(dt, mMap, warpFrom, warpTo))
+        {
+            mParticles.spawnEliminationBurst(warpFrom, glm::vec4(0.05f, 0.95f, 0.95f, 1.0f), 20);
+            mParticles.spawnEliminationBurst(warpTo,   glm::vec4(0.05f, 0.95f, 0.95f, 1.0f), 20);
+            mScreenFX.triggerKillNotification("TELEPORTER WARP!", false);
+        }
+
         handlePlayerShooting();
+
+        mEnemyManager.update(dt, mPlayer, mMap, mParticles, mTracers, mPickups);
+
+        float attackerAngle = 0.0f;
+        float hitIntensity = 0.0f;
+        if (mPlayer.consumeRecentHit(attackerAngle, hitIntensity))
+        {
+            mScreenFX.triggerDamageFlash(hitIntensity);
+            mScreenFX.addDamageIndicator(attackerAngle);
+            mScreenFX.addScreenShake(hitIntensity * 0.45f);
+        }
 
         if (!mPlayer.isAlive())
         {
+            mLastSummary = mHighScores.makeDefeatSummary(
+                mCurrentMapId, mDifficulty, mMatchTimer,
+                mPlayer.getKills(), mPlayer.getHeadshotKills()
+            );
             mState = GameState::GameOver;
             mWindow.setCursorCaptured(false);
         }
-
-        mEnemyManager.update(dt, mPlayer, mMap, mParticles, mTracers, mPickups);
 
         for (auto it = mPickups.begin(); it != mPickups.end();)
         {
@@ -364,6 +446,8 @@ void Game::update(float dt)
             if (it->checkCollection(mPlayer.getPosition()))
             {
                 it->markCollected();
+                Audio::play(SoundEffect::Pickup, 0.75f);
+
                 if (it->getType() == PickupType::Health)
                 {
                     mPlayer.heal(25);
@@ -391,6 +475,8 @@ void Game::update(float dt)
         mTracers.update(dt);
         mDecals.update(dt);
         mScreenFX.update(dt);
+
+        mPlayer.getCamera().setShakeOffset(mScreenFX.getShakeOffset());
     }
 }
 
@@ -400,72 +486,74 @@ void Game::render()
     int height = mWindow.getHeight();
     float aspect = mWindow.getAspect();
 
-    glClearColor(0.68f, 0.78f, 0.88f, 1.0f);
+    const MapAtmosphere& atmo = mMapRenderer.getAtmosphere();
+    glClearColor(atmo.fogColor.r, atmo.fogColor.g, atmo.fogColor.b, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     Camera& cam = mPlayer.getCamera();
     glm::mat4 proj = cam.getProjectionMatrix(aspect);
     glm::mat4 view = cam.getViewMatrix();
     glm::vec3 eye = cam.getEyePosition();
-    glm::vec3 lightDir = glm::normalize(glm::vec3(0.5f, 0.85f, 0.35f));
+    glm::vec3 lightDir = atmo.sunDir;
 
-    // 1. Render Open Sky Dome
     mWorldShader.use();
     mWorldShader.setMat4("uProjection", proj);
     mWorldShader.setMat4("uView", view);
     mMapRenderer.renderSky(mWorldShader, eye);
 
-    // 2. Render 3D World Geometry & Trees / Props
     mWorldShader.setMat4("uModel", glm::mat4(1.0f));
     mWorldShader.setVec3("uViewPos", eye);
     mWorldShader.setVec3("uLightDir", lightDir);
+    mWorldShader.setVec3("uSunColor", atmo.sunColor);
+    mWorldShader.setVec3("uAmbientColor", atmo.ambientColor);
+    mWorldShader.setVec3("uFogColor", atmo.fogColor);
+    mWorldShader.setFloat("uFogStart", atmo.fogStart);
+    mWorldShader.setFloat("uFogSpan", atmo.fogSpan);
 
     mMapRenderer.render(mWorldShader, mMap);
 
-    // 3. Render Wall Decals
     mDecals.render(mWorldShader);
 
-    // 4. Render Halal Featureless Tactical Bots
     mEntityShader.use();
     mEntityShader.setMat4("uProjection", proj);
     mEntityShader.setMat4("uView", view);
     mEntityShader.setVec3("uViewPos", eye);
     mEntityShader.setVec3("uLightDir", lightDir);
+    mEntityShader.setVec3("uSunColor", atmo.sunColor);
+    mEntityShader.setVec3("uAmbientColor", atmo.ambientColor);
 
     mEnemyManager.render(mEntityShader);
 
-    // 5. Render Pickups
     for (const auto& pickup : mPickups)
     {
         pickup.render(mEntityShader);
     }
 
-    // 6. Render Tracers
     mTracers.render(mEntityShader, eye);
-
-    // 7. Render Particles
     mParticles.render(mEntityShader, eye);
 
-    // 8. Render First-Person 3D Weapon Viewmodel
     if (mState == GameState::Playing || mState == GameState::BuyMenu)
     {
         const Weapon* weapon = mPlayer.getActiveWeapon();
         if (weapon)
         {
-            weapon->renderViewmodel(mViewmodelShader, eye, cam.getForward(), cam.getRight(), cam.getUp(), aspect);
+            weapon->renderViewmodel(mEntityShader, eye, cam.getForward(), cam.getRight(), cam.getUp(),
+                                    aspect, mPlayer.getADSAmount());
         }
     }
 
-    // 9. Render 2D HUD / Menus
     mRenderer2D.begin(width, height);
 
     if (mState == GameState::Playing)
     {
-        mHUD.render(mRenderer2D, width, height, mPlayer, mEnemyManager, mMap, mScreenFX, mTargetKills, mMatchTimer, mDifficulty);
+        mHUD.render(mRenderer2D, width, height, mPlayer, mEnemyManager, mMap, mScreenFX,
+                    mTargetKills, mMatchTimer, mDifficulty,
+                    mHighScores.getRecord(mCurrentMapId, mDifficulty), proj * view);
     }
     else
     {
-        mMenu.render(mRenderer2D, width, height, mState, mCurrentMapId, mDifficulty, mPlayer, mTargetKills);
+        mMenu.render(mRenderer2D, width, height, mState, mCurrentMapId, mDifficulty,
+                     mPlayer, mTargetKills, mHighScores, mLastSummary);
     }
 
     mRenderer2D.end();

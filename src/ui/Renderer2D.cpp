@@ -52,6 +52,8 @@ void main()
 
 bool Renderer2D::init()
 {
+    mVertices.reserve(2048);
+    mIndices.reserve(3072);
     return mShader.loadFromSource(kVert2D, kFrag2D);
 }
 
@@ -81,7 +83,7 @@ void Renderer2D::flush()
 {
     if (mVertices.empty()) return;
 
-    mMesh.setup(mVertices, mIndices, true);
+    mMesh.uploadDynamic(mVertices, mIndices);
 
     mShader.use();
     glm::mat4 ortho = glm::ortho(0.0f, static_cast<float>(mWidth), static_cast<float>(mHeight), 0.0f, -1.0f, 1.0f);
@@ -123,10 +125,10 @@ void Renderer2D::drawRect(float x, float y, float w, float h, const glm::vec4& c
 
 void Renderer2D::drawRectOutline(float x, float y, float w, float h, float thickness, const glm::vec4& color)
 {
-    drawRect(x, y, w, thickness, color);                 // Top
-    drawRect(x, y + h - thickness, w, thickness, color); // Bottom
-    drawRect(x, y, thickness, h, color);                 // Left
-    drawRect(x + w - thickness, y, thickness, h, color); // Right
+    drawRect(x, y, w, thickness, color);
+    drawRect(x, y + h - thickness, w, thickness, color);
+    drawRect(x, y, thickness, h, color);
+    drawRect(x + w - thickness, y, thickness, h, color);
 }
 
 void Renderer2D::drawLine(float x1, float y1, float x2, float y2, const glm::vec4& color, float thickness)
@@ -179,15 +181,22 @@ void Renderer2D::drawCircle(float cx, float cy, float radius, const glm::vec4& c
 
 void Renderer2D::drawTexturedRect(float x, float y, float w, float h, GLuint textureId, const glm::vec4& color)
 {
+    drawTexturedQuadUV(x, y, x + w, y + h, 0.0f, 0.0f, 1.0f, 1.0f, textureId, color);
+}
+
+void Renderer2D::drawTexturedQuadUV(float x0, float y0, float x1, float y1,
+                                    float u0, float v0, float u1, float v1,
+                                    GLuint textureId, const glm::vec4& color)
+{
     if (mCurrentTexture != textureId) flush();
     mCurrentTexture = textureId;
 
     unsigned int b = static_cast<unsigned int>(mVertices.size());
 
-    mVertices.push_back({{x,     y,     0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f}, color});
-    mVertices.push_back({{x + w, y,     0.0f}, {0.0f, 0.0f, 1.0f}, {1.0f, 0.0f}, color});
-    mVertices.push_back({{x + w, y + h, 0.0f}, {0.0f, 0.0f, 1.0f}, {1.0f, 1.0f}, color});
-    mVertices.push_back({{x,     y + h, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 1.0f}, color});
+    mVertices.push_back({{x0, y0, 0.0f}, {0.0f, 0.0f, 1.0f}, {u0, v0}, color});
+    mVertices.push_back({{x1, y0, 0.0f}, {0.0f, 0.0f, 1.0f}, {u1, v0}, color});
+    mVertices.push_back({{x1, y1, 0.0f}, {0.0f, 0.0f, 1.0f}, {u1, v1}, color});
+    mVertices.push_back({{x0, y1, 0.0f}, {0.0f, 0.0f, 1.0f}, {u0, v1}, color});
 
     mIndices.push_back(b + 0); mIndices.push_back(b + 1); mIndices.push_back(b + 2);
     mIndices.push_back(b + 2); mIndices.push_back(b + 3); mIndices.push_back(b + 0);

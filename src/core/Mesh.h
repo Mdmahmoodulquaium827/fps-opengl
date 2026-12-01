@@ -25,6 +25,8 @@ public:
     Mesh& operator=(Mesh&& other) noexcept;
 
     void setup(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, bool isDynamic = false);
+    // Streams vertex/index data into persistent VAO/VBO/EBO without recreating GL handles every frame
+    void uploadDynamic(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices);
     void update(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices);
     void draw(GLenum mode = GL_TRIANGLES) const;
 
@@ -38,11 +40,14 @@ public:
 
 private:
     void release();
+    void configureVertexAttributes();
 
     GLuint mVAO = 0;
     GLuint mVBO = 0;
     GLuint mEBO = 0;
     size_t mIndexCount = 0;
     size_t mVertexCount = 0;
+    size_t mVertexCapacity = 0;
+    size_t mIndexCapacity = 0;
     bool mIsDynamic = false;
 };

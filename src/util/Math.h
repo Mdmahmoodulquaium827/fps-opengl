@@ -23,18 +23,22 @@ inline float clamp(float value, float minVal, float maxVal)
     return std::max(minVal, std::min(maxVal, value));
 }
 
+inline std::mt19937& rng()
+{
+    static std::mt19937 gen(std::random_device{}());
+    return gen;
+}
+
 inline float randomFloat(float minVal = 0.0f, float maxVal = 1.0f)
 {
-    static std::mt19937 gen(1337);
     std::uniform_real_distribution<float> dis(minVal, maxVal);
-    return dis(gen);
+    return dis(rng());
 }
 
 inline int randomInt(int minVal, int maxVal)
 {
-    static std::mt19937 gen(1337);
     std::uniform_int_distribution<int> dis(minVal, maxVal);
-    return dis(gen);
+    return dis(rng());
 }
 
 struct AABB
@@ -59,10 +63,12 @@ struct AABB
                (p.z >= minPoint.z && p.z <= maxPoint.z);
     }
 
-    bool raycast(const glm::vec3& rayOrigin, const glm::vec3& rayDir, float& tNear, float maxDist = 1000.0f) const
+    bool raycast(const glm::vec3& rayOrigin, const glm::vec3& rayDir, float& tNear,
+                 float maxDist = 1000.0f, glm::vec3* outNormal = nullptr) const
     {
         float tmin = 0.0f;
         float tmax = maxDist;
+        glm::vec3 hitNorm(0.0f, 1.0f, 0.0f);
 
         for (int i = 0; i < 3; ++i)
         {
@@ -76,9 +82,19 @@ struct AABB
                 float ood = 1.0f / rayDir[i];
                 float t1 = (minPoint[i] - rayOrigin[i]) * ood;
                 float t2 = (maxPoint[i] - rayOrigin[i]) * ood;
-                if (t1 > t2) std::swap(t1, t2);
+                float sign = -1.0f;
+                if (t1 > t2)
+                {
+                    std::swap(t1, t2);
+                    sign = 1.0f;
+                }
 
-                tmin = std::max(tmin, t1);
+                if (t1 > tmin)
+                {
+                    tmin = t1;
+                    hitNorm = glm::vec3(0.0f);
+                    hitNorm[i] = sign;
+                }
                 tmax = std::min(tmax, t2);
 
                 if (tmin > tmax) return false;
@@ -86,6 +102,7 @@ struct AABB
         }
 
         tNear = tmin;
+        if (outNormal) *outNormal = hitNorm;
         return tNear <= maxDist;
     }
 };
@@ -99,13 +116,81 @@ inline bool raySphereIntersect(const glm::vec3& rayOrigin, const glm::vec3& rayD
     float h = b * b - c;
     if (h < 0.0f) return false;
 
-    h = sqrtf(h);
+    h = std::sqrt(h);
     float t = -b - h;
     if (t < 0.0f) t = -b + h;
     if (t < 0.0f) return false;
 
     hitDistance = t;
     return true;
+}
+
+// Finite vertical cylinder [basePos.y, basePos.y + height] with given XZ radius
+inline bool rayCylinderIntersect(const glm::vec3& rayOrigin, const glm::vec3& rayDir,
+                                 const glm::vec3& basePos, float radius, float height,
+                                 float maxDist, float& outDist, glm::vec3& outNormal)
+{
+    float ox = rayOrigin.x - basePos.x;
+    float oz = rayOrigin.z - basePos.z;
+    float dx = rayDir.x;
+    float dz = rayDir.z;
+
+    float bestT = maxDist + 1.0f;
+    glm::vec3 bestNorm(0.0f, 1.0f, 0.0f);
+    bool hit = false;
+
+    // Curved side surface
+    float a = dx * dx + dz * dz;
+    if (a > 1e-6f)
+    {
+        float b = 2.0f * (ox * dx + oz * dz);
+        float c = ox * ox + oz * oz - radius * radius;
+        float disc = b * b - 4.0f * a * c;
+        if (disc >= 0.0f)
+        {
+            float sqrtDisc = std::sqrt(disc);
+            float tCandidates[2] = {(-b - sqrtDisc) / (2.0f * a), (-b + sqrtDisc) / (2.0f * a)};
+            for (float t : tCandidates)
+            {
+                if (t >= 0.0f && t <= maxDist && t < bestT)
+                {
+                    float hitY = rayOrigin.y + rayDir.y * t;
+                    if (hitY >= basePos.y && hitY <= basePos.y + height)
+                    {
+                        bestT = t;
+                        glm::vec3 p = rayOrigin + rayDir * t;
+                        bestNorm = glm::normalize(glm::vec3(p.x - basePos.x, 0.0f, p.z - basePos.z));
+                        hit = true;
+                    }
+                }
+            }
+        }
+    }
+
+    // Top cap
+    if (std::abs(rayDir.y) > 1e-6f)
+    {
+        float topY = basePos.y + height;
+        float tCap = (topY - rayOrigin.y) / rayDir.y;
+        if (tCap >= 0.0f && tCap <= maxDist && tCap < bestT)
+        {
+            float hx = ox + dx * tCap;
+            float hz = oz + dz * tCap;
+            if (hx * hx + hz * hz <= radius * radius)
+            {
+                bestT = tCap;
+                bestNorm = glm::vec3(0.0f, rayDir.y < 0.0f ? 1.0f : -1.0f, 0.0f);
+                hit = true;
+            }
+        }
+    }
+
+    if (hit)
+    {
+        outDist = bestT;
+        outNormal = bestNorm;
+    }
+    return hit;
 }
 
 } // namespace Math

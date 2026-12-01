@@ -36,9 +36,14 @@ void Camera::updateVectors()
     mUp = glm::normalize(glm::cross(mRight, mFront));
 }
 
+glm::vec3 Camera::getEyePosition() const
+{
+    return mPosition + mRight * (mBobOffset.x + mShakeOffset.x) + mWorldUp * (mBobOffset.y + mShakeOffset.y);
+}
+
 glm::mat4 Camera::getViewMatrix() const
 {
-    glm::vec3 eye = mPosition + mBobOffset;
+    glm::vec3 eye = getEyePosition();
     return glm::lookAt(eye, eye + mFront, mUp);
 }
 
