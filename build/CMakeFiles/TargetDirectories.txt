@@ -1,3 +1,0 @@
-E:/Code/fps-opengl/build/CMakeFiles/fps_shooting.dir
-E:/Code/fps-opengl/build/CMakeFiles/edit_cache.dir
-E:/Code/fps-opengl/build/CMakeFiles/rebuild_cache.dir
