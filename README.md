@@ -1,7 +1,6 @@
 # 🎮 FPS Shooter — Tactical Single-Player FPS
 
 A tactical single-player first-person shooter built from scratch in modern **C++17** and **OpenGL 3.3 Core (GLSL Shaders)**, based on the modular engine rewrite plan. Features 3 tactical combat maps with open skies, climbable cover, active teleporters, and dynamic lighting; 3 signature silenced weapons (Ghost, Spectre, Phantom) with crouch & right-click ADS zoom; autonomous BFS-pathfinding bot enemies with strictly halal character design; procedural polyphonic audio; 3 difficulty levels; automatic refills on enemy defeat; and zero-dependency standalone execution.
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/d34fdbc1-62b3-45c4-ad09-ed4056359809" />
 
 
 ---
@@ -22,8 +21,14 @@ A tactical single-player first-person shooter built from scratch in modern **C++
 ### 3. 🗺️ 3 Distinct Multi-Lane Tactical Maps (`48×48` Carved Architecture)
 Each map has its own multi-zone floor & wall texture palette, custom sky dome & horizon silhouette, sun/fog lighting profile, indoor vaulted rooms, walk-up ramps to `2.0m` high-ground decks, `1.22m` crouch-peek half-walls, masonry archways, and `95–110+` bespoke landmarks:
 - **BIND (Moroccan Desert Noon)**: Asymmetric 2-site outpost with **no open Mid** — rotate through the **Striped-Awning Bazaar**, indoor **B-Hookah** (with `2.0m` elevated window ledge), indoor **A-Showers**, **U-Hall**, **B-Long Oasis Fountain**, elevated **A-Tower**, curved desert date palms, clay amphorae, brass lanterns, and **2 active glowing Teleporters** against distant desert mesas.
+  <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/d34fdbc1-62b3-45c4-ad09-ed4056359809" />
+
 - **HAVEN (Highland Monastery Golden Sunset)**: Unique **3-site monastery (`A`, `B`, `C`)** featuring an enclosed **Site B Crimson Pagoda Pavilion** with upturned eaves, indoor cedar-wood **Garage**, mossy stone **A-Sewers**, grassy **Mid Courtyard**, Himalayan **Cherry-Blossom Sakura trees**, carved **Toro stone pagoda lanterns**, bronze incense braziers, and elevated **A-Tower** & **C-Platform** ringed by snow-dusted mountain peaks.
+  <img width="1919" height="1005" alt="image" src="https://github.com/user-attachments/assets/1f81e585-3d8f-47e3-b855-172c4dcc29bc" />
+
 - **ASCENT (Venetian Floating Piazza Morning)**: Open *sampietrini* cobblestone **Mid Courtyard** with an Istrian-stone **Wellhead**, walkable **`2.0m` Elevated Mid Catwalk** (with north & south ramps), checkered-marble **Market & Café-Awning Pizza**, **Tree Atrium** with a grand Mediterranean canopy, walled **B-Site Parapet & Boat House**, tall **Italian Cypress spires**, twin-globe wrought-iron lamps, blooming flower planters, and **Site A Rafters / Heaven**.
+  <img width="1918" height="1002" alt="image" src="https://github.com/user-attachments/assets/2217d238-19f3-4918-a734-9a816b22f571" />
+
 - **Tactical Blueprint Minimap**: Per-tile color-coded radar distinguishing lanes, indoor rooms, `2.0m` high-ground decks, ramps, Radianite stacks, cover blocks, sites, and teleporters.
 
 ### 4. 🔫 3 Silenced Weapons, Articulated 3D Reloads & ADS Zoom
