@@ -4,7 +4,7 @@ A tactical single-player first-person shooter built from scratch in modern **C++
 
 ---
 
-## ✨ Features
+##  Features
 
 ### 1. ⚙️ Difficulty Levels & Balanced Enemy Damage
 - **EASY**: Relaxed bot aiming, reduced bot damage (`0.55×`), slower bot reaction times. Great for learning maps and weapons.
@@ -66,7 +66,7 @@ Each map has its own multi-zone floor & wall texture palette, custom sky dome & 
 
 ---
 
-## 🚀 Running on Any Windows PC (Zero Dependencies)
+##  Running on Any Windows PC (Zero Dependencies)
 
 Built as an optimized `Release` `WIN32` binary with **full static linking** (`-static -static-libgcc -static-libstdc++` and static GLFW). It has **zero third-party DLL dependencies** and runs directly on any clean Windows PC without a background console window.
 
